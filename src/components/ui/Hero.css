@@ -1,0 +1,126 @@
+.hero {
+    height: 100vh;
+    width: 100%;
+    /* Changed from 100vw */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 5rem;
+    /* Ensure content doesn't overlap navbar */
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 50%, #e6f7ff 100%);
+    /* Subtle modern gradient with slight movement */
+    background-size: 200% 200%;
+    animation: gradientAnimation 8s ease infinite;
+}
+
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.hero-container {
+    width: 100%;
+}
+
+.hero-title {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.text-accent {
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #ff6b6b;
+    /* Fallback */
+    display: inline-block;
+    /* Required for background-clip on some browsers */
+}
+
+.hero-description {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    color: var(--text-secondary);
+    text-align: justify;
+    text-align-last: center;
+    /* Makes the last line centered for a balanced look */
+    padding: 0 1rem;
+}
+
+.hero-cta-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    color: #ffffff;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.hero-btn:hover {
+    background-color: #357ABD;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+}
+
+.scroll-btn {
+    background: transparent;
+    border: 2px solid var(--text-secondary);
+    /* Softer border */
+    color: var(--text-secondary);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.scroll-btn:hover {
+    background: var(--border-light);
+    color: var(--bg-primary);
+    transform: translateY(5px);
+}
+
+
+/* Transition Overlay removed */
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}

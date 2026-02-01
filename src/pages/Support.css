@@ -1,0 +1,166 @@
+/* Support Page Styles */
+.support-section {
+    padding: 8rem 2rem 4rem;
+    background-color: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.support-header {
+    text-align: center;
+    max-width: 800px;
+    margin-bottom: 5rem;
+}
+
+.support-title {
+    font-family: var(--font-headline);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.highlight-blue {
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #ff6b6b;
+    /* Fallback */
+    display: inline-block;
+}
+
+.support-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.support-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: var(--container-width);
+}
+
+.support-card {
+    background-color: var(--bg-secondary);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.support-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.support-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(255, 107, 107, 0.1);
+    /* Light orange bg */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #ff6b6b;
+}
+
+.support-card-title {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.support-card-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.support-availability {
+    font-family: var(--font-headline);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ff6b6b;
+    /* Orange accent */
+    margin-bottom: 2rem;
+}
+
+.support-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: linear-gradient(90deg, #ff6b6b, #feca57);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.support-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    /* Darker blue hover logic replaced with transform/shadow for gradient btn */
+}
+
+/* Light Theme Overrides */
+[data-theme="light"] .support-card {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+}
+
+.email-options-container {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.email-option-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-family: var(--font-headline);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.email-option-btn.gmail {
+    background-color: #ea4335;
+    /* Gmail Red */
+}
+
+.email-option-btn.outlook {
+    background-color: #0078d4;
+    /* Outlook Blue */
+}
+
+.email-option-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
