@@ -85,7 +85,7 @@ export const siteData = {
         description: "Lavit Enterprise collaborates with The Dev Club to deliver scalable digital solutions and innovative technology services. Together, we focus on building impactful products that help businesses grow and adapt in the digital era.",
         detail: "Through this partnership, we aim to bridge innovation and practical implementation, creating reliable and efficient solutions for real-world challenges.",
         buttonText: "👉 Visit Lavit Enterprise",
-        buttonUrl: "#" // Placeholder
+        buttonUrl: "/lavit"
       }
     ]
   },
