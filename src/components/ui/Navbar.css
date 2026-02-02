@@ -6,7 +6,7 @@
     z-index: 100;
     /* Above everything */
     padding: 1.5rem 0;
-    background-color: var(--bg-primary);
+    background-color: transparent;
     /* Initially transparent */
     transition: all 0.3s ease;
 
@@ -17,23 +17,31 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    padding: 0 4rem;
 }
 
 .navbar-brand {
-    font-family: var(--font-headline);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 1rem;
-    color: var(--text-primary);
-    /* White text due to difference blend mode or dark bg */
     margin-right: 3rem;
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
 
+.navbar-logo {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
 }
 
 .navbar-links {
     gap: 2rem;
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-secondary);
+    padding: 0.8rem 2.5rem;
+    border-radius: 99px;
+    /* Pill shape */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .nav-link {

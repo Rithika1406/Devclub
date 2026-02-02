@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { siteData } from '../../data/content';
-import { FaFacebookF, FaInstagram, FaGithub } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram, FaGithub, FaCheck } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import '../../pages/Contact.css';
 
@@ -13,7 +13,38 @@ const iconMap = {
 };
 
 const ContactSection = () => {
-    const { contact, footer } = siteData;
+    const { contact } = siteData;
+    const [status, setStatus] = useState('idle'); // 'idle', 'sending', 'sent', 'error'
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setStatus('sending');
+
+        const formData = new FormData(e.target);
+
+        try {
+            const response = await fetch(e.target.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                setStatus('sent');
+                // Refresh after 8 seconds
+                setTimeout(() => {
+                    window.location.reload();
+                }, 8000);
+            } else {
+                setStatus('error');
+            }
+        } catch (error) {
+            setStatus('error');
+            console.error('Submission error:', error);
+        }
+    };
 
     return (
         <section id="contact-section" className="contact-section" data-scroll-section>
@@ -21,24 +52,35 @@ const ContactSection = () => {
 
                 {/* Left Column: Form */}
                 <div className="contact-form-column">
-                    <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+                    <form className="contact-form" action={`https://formsubmit.co/${contact.email}`} method="POST" onSubmit={handleSubmit}>
                         <div className="form-group">
                             <label className="form-label">{contact.formLabels.name}</label>
-                            <input type="text" className="form-input" />
+                            <input type="text" name="name" className="form-input" required disabled={status === 'sent'} />
                         </div>
 
                         <div className="form-group">
                             <label className="form-label">{contact.formLabels.email}</label>
-                            <input type="email" className="form-input" />
+                            <input type="email" name="email" className="form-input" required disabled={status === 'sent'} />
                         </div>
 
                         <div className="form-group">
                             <label className="form-label">{contact.formLabels.message}</label>
-                            <textarea className="form-textarea"></textarea>
+                            <textarea name="message" className="form-textarea" required disabled={status === 'sent'}></textarea>
                         </div>
 
-                        <button type="submit" className="submit-btn">
-                            {contact.formLabels.submit}
+                        <button
+                            type="submit"
+                            className={`submit-btn ${status}`}
+                            disabled={status === 'sending' || status === 'sent'}
+                        >
+                            {status === 'idle' && contact.formLabels.submit}
+                            {status === 'sending' && 'Sending...'}
+                            {status === 'sent' && (
+                                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                                    Sent <FaCheck style={{ color: '#4BB543' }} />
+                                </span>
+                            )}
+                            {status === 'error' && 'Error! Try Again'}
                         </button>
                     </form>
                 </div>

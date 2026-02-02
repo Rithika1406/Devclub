@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { siteData } from '../../data/content';
 import { FaArrowDown } from 'react-icons/fa';
 import { useScroll } from '../../context/ScrollContext';
+import introVideo from '../../assets/intro-video.mp4';
 import './Hero.css';
 
 const Hero = () => {

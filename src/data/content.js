@@ -4,7 +4,8 @@ export const siteData = {
   navigation: [
     { label: "Home", path: "/" },
     { label: "Our Contributions", path: "/contribute" },
-    { label: "Our Partners", path: "/partners" },
+
+
     { label: "Blogs", path: "/blogs" },
     { label: "About Us", path: "/about" },
     { label: "Support", path: "/support" }
@@ -42,13 +43,13 @@ export const siteData = {
     blogs: [], // Empty for now
     company: [
       { label: "About Us", url: "/about" },
-      { label: "Our Partners", url: "/partners" },
+
       { label: "Support", url: "/support" }
     ],
     copyright: "© The Dev Club 2026"
   },
   contact: {
-    email: "rithika06144@gmail.com",
+    email: "thedevclub2000@gmail.com",
     formLabels: {
       name: "NAME",
       email: "EMAIL",
@@ -102,7 +103,7 @@ export const siteData = {
       {
         icon: "FaEnvelope",
         title: "Email Support",
-        description: "Send us questions for comprehensive answers at rithika06144@gmail.com",
+        description: "Send us questions for comprehensive answers at thedevclub2000@gmail.com",
         availability: "Response within 4 hours",
         buttonText: "Send Email"
       }

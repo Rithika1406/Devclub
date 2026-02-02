@@ -4,8 +4,8 @@ import { FaTwitter, FaFacebookF, FaInstagram, FaGithub, FaBars, FaTimes, FaSun, 
 import './Navbar.css';
 import { useTheme } from '../../context/ThemeContext.jsx';
 import { Link } from 'react-router-dom';
+import devclubLogo from '../../assets/devclub-logo.png';
 
-// Icon mapping for social links (same as Footer)
 const iconMap = {
     FaTwitter: FaTwitter,
     FaFacebookF: FaFacebookF,
@@ -27,11 +27,11 @@ const Navbar = () => {
 
     return (
         <nav className="site-navbar">
-            <div className="container navbar-container flex items-center justify-between">
+            <div className="navbar-container flex items-center justify-between">
 
                 {/* Left: Branding */}
                 <div className="navbar-brand">
-                    {siteData.navbarBrand}
+                    <img src={devclubLogo} alt="The Dev Club" className="navbar-logo" />
                 </div>
 
                 {/* Mobile Toggle Button */}

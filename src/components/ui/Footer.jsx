@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { siteData } from '../../data/content';
 import { FaFacebookF, FaInstagram, FaGithub } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
+// import indianFlag from '../../assets/indian-flag.png';
+import emblemIndia from '../../assets/emblem-india.png';
 import './Footer.css';
 
 // Icon mapping
@@ -56,6 +58,18 @@ const Footer = () => {
                     </ul>
                 </div>
 
+                {/* Our Partners Column */}
+                <div className="footer-column">
+                    <h3 className="footer-heading">Our Partners</h3>
+                    <ul className="footer-links-list">
+                        <li>
+                            <a href="/#partners" className="footer-link">Lavit Enterprises</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+
             </div>
 
             {/* Bottom Bar: Copyright & Made in India */}
@@ -64,7 +78,7 @@ const Footer = () => {
                     <p className="copyright-text">{siteData.footer.copyright}</p>
                     <div className="made-in-india">
                         <span>Made in India</span>
-                        <span className="flag-icon">🇮🇳</span>
+                        <img src={emblemIndia} alt="Emblem" className="emblem-icon" />
                     </div>
                 </div>
             </div>

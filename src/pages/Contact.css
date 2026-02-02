@@ -82,11 +82,27 @@
     cursor: pointer;
     transition: all 0.3s ease;
     margin-top: 1rem;
+    border-radius: 50px;
 }
 
 .submit-btn:hover {
     background: var(--text-primary);
     color: var(--bg-primary);
+}
+
+.submit-btn.sent {
+    background: #4BB543 !important;
+    border-color: #4BB543 !important;
+    color: white !important;
+    cursor: default;
+}
+
+.submit-btn.sending {
+    background: #555;
+    border-color: #555;
+    color: white;
+    cursor: wait;
+    opacity: 0.8;
 }
 
 /* Right Column: Info */
