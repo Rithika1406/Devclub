@@ -82,7 +82,9 @@ const ContributeSection = () => {
 
                             {item.image && (
                                 <div className="item-image-container">
-                                    <img src={item.image} alt={item.title} className="item-image" />
+                                    <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer">
+                                        <img src={item.image} alt={item.title} className="item-image" />
+                                    </a>
                                 </div>
                             )}
 

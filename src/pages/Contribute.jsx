@@ -41,8 +41,29 @@ const Contribute = () => {
                     <div className="contributions-list">
                         {siteData.contributions.items.map((item, index) => (
                             <div key={index} className="contribution-item text-center" ref={addToRefs}>
-                                <h2 className="item-title uppercase">{item.title}</h2>
+                                <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+                                    <h2 className="item-title uppercase">{item.title}</h2>
+                                </a>
                                 <p className="item-description">{item.description}</p>
+
+                                {item.image && (
+                                    <div className="item-image-container">
+                                        <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer">
+                                            <img src={item.image} alt={item.title} className="item-image" />
+                                        </a>
+                                    </div>
+                                )}
+
+                                {item.websiteUrl && (
+                                    <a
+                                        href={item.websiteUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="website-btn"
+                                    >
+                                        WEBSITE
+                                    </a>
+                                )}
                             </div>
                         ))}
                     </div>
