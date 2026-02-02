@@ -98,15 +98,65 @@
     transform: rotate(90deg) scale(1.1);
 }
 
+.mute-btn {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.mute-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: scale(1.1);
+}
+
 @media (max-width: 768px) {
+    .intro-video-overlay {
+        padding: 1rem;
+    }
+
     .video-card {
+        width: 100%;
         max-width: 100%;
-        border-radius: 16px;
+        aspect-ratio: 16 / 9;
+        /* Switch back to horizontal default */
+        height: auto;
+        max-height: 80vh;
+        /* Ensure it doesn't overflow vertically */
+        border-radius: 12px;
+    }
+
+    .intro-video-element {
+        object-fit: cover;
+        /* Fill the card smoothly */
     }
 
     .skip-btn {
-        top: 1rem;
-        right: 1rem;
+        top: 0.8rem;
+        right: 0.8rem;
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .mute-btn {
+        bottom: 0.8rem;
+        right: 0.8rem;
         width: 36px;
         height: 36px;
         font-size: 1rem;

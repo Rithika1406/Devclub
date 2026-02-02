@@ -21,6 +21,18 @@
     padding: 0 4rem;
 }
 
+@media (max-width: 1024px) {
+    .navbar-container {
+        padding: 0 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 0 1.5rem;
+    }
+}
+
 .navbar-brand {
     margin-right: 3rem;
     display: flex;
@@ -154,36 +166,51 @@
         display: block;
     }
 
+    .navbar-logo {
+        height: 50px;
+        /* Smaller logo on mobile */
+    }
+
     .navbar-links {
         position: fixed;
         top: 0;
         left: 0;
-        width: 100vw;
-        height: 100vh;
-        background-color: #1a1a1a;
-        /* Dark background for mobile menu */
+        width: 100%;
+        height: 100dvh;
+        background-color: var(--bg-primary);
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 3rem;
-        transform: translateY(-100%);
-        transition: transform 0.4s ease-in-out;
+        gap: 2.5rem;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         z-index: 100;
         padding: 2rem;
+        border-radius: 0 !important;
+        /* Force reset pill shape */
+        box-shadow: none;
+        opacity: 0;
+        visibility: hidden;
     }
 
     .navbar-links.mobile-open {
-        transform: translateY(0);
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
     }
 
     .nav-link {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         margin-left: 0;
     }
 
-    /* Ensure toggle color is visible on open menu */
+    .theme-toggle {
+        margin-left: 0;
+        margin-top: 1rem;
+    }
+
     .mobile-toggle {
-        color: #fff;
+        color: var(--text-primary);
     }
 }
 

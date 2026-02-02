@@ -8,19 +8,10 @@ import Support from './pages/Support';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 
 function App() {
-  const [showIntro, setShowIntro] = useState(false);
-
-  useEffect(() => {
-    const hasVisited = localStorage.getItem('hasVisited');
-    console.log('Intro visibility check - hasVisited:', hasVisited); // Debug log
-    if (!hasVisited) {
-      setShowIntro(true);
-    }
-  }, []);
+  const [showIntro, setShowIntro] = useState(true); // Default to true
 
   const handleVideoEnd = () => {
     setShowIntro(false);
-    localStorage.setItem('hasVisited', 'true');
   };
 
   return (

@@ -163,9 +163,15 @@
 }
 
 @media (max-width: 768px) {
+    .contact-section {
+        padding: 8rem 0 4rem;
+        min-height: auto;
+    }
+
     .contact-container {
         grid-template-columns: 1fr;
-        gap: 4rem;
+        gap: 3rem;
+        padding: 0 1.5rem;
     }
 
     .contact-form-column {
@@ -175,7 +181,21 @@
     .contact-info-column {
         padding-left: 0;
         border-left: none;
-        border-top: 1px solid #ddd;
-        padding-top: 4rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 3rem;
+    }
+
+    .info-group {
+        margin-bottom: 2.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .info-label {
+        width: auto;
+    }
+
+    .info-value {
+        font-size: 1rem;
     }
 }
